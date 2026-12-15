@@ -33,3 +33,7 @@ An application-generated notice that Plan mode had ended preceded this operator 
 ## Prompt 5 — 15 December 2026
 
 > build the full backend first - db, seed and cert scripts, all domain logic, api routes, pin login, offline sync, and sse. add pytest tests for all the edge cases and run them.
+
+## Prompt 6 — 15 December 2026
+
+> awesome, backend looks solid and 50 tests pass. now finish the rest in one go: build the lightweight html templates and vanilla js pwa for the tablet (login, fast 2-3 tap tagging, indexeddb outbox/sync controls, service worker, manifest), supervisor workbench (review queue, accept/tag, split/merge, sign-off, amendments, audit log), and manager live screen (sse live updates, coverage, top drivers, signed vs current). also write README.md with setup, test credentials, and offline test steps, update DECISIONS.md and PROMPTS.md with my prompts, verify the server starts cleanly on :8080, check git status to make sure .env and secrets are ignored, and commit and push.
