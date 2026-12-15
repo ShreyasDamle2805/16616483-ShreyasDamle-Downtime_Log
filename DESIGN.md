@@ -13,9 +13,9 @@ One local Python/FastAPI process serves HTTPS on `:8080`, using SQLite in WAL mo
 
 ## 2. Data and allocation
 
-**Feed stops** are immutable: plant, machine, start, nullable end, unique source stop ID and raw payload. Ingestion accepts the sample JSON shape, ignores an identical redelivery, rejects conflicting reuse of a source ID and closes an open stop when an update supplies its end. There is no direct machine integration.
+**Feed stops** are immutable: plant, machine, start, nullable end, unique source stop ID and raw payload. Ingestion accepts the sample JSON shape, ignores an identical redelivery, rejects conflicting reuse of a source ID, rejects an overlap with another stop on that machine as a data-quality conflict, and closes an open stop when an update supplies its end. There is no direct machine integration.
 
-**Downtime segments** are the current non-overlapping attribution intervals for a machine. They cover the union of its feed stops, so overlapping records are flagged and never double-counted. Initially one stop is one segment. A supervisor may split a segment at an interior time or merge two same-machine segments whose boundaries touch. Edits retain source stop IDs and an operation history, require connectivity and check the segment version. A merge may cross a shift boundary; allocation still separates the shifts.
+**Downtime segments** are the current non-overlapping attribution intervals for a machine. They cover the union of its stored feed stops, so no interval can be double-counted. Initially one stop is one segment. A supervisor may split a segment at an interior time or merge two same-machine segments whose boundaries touch. Edits retain source stop IDs and an operation history, require connectivity and check the segment version. A merge may cross a shift boundary; allocation still separates the shifts.
 
 **Shift allocation** intersects each segment with fixed shift intervals and assigns exact elapsed seconds to each overlap. A business date is the date on which the shift starts: shift C on 10 November runs from 22:00 that day to 06:00 on 11 November. Total downtime is the clipped duration. Open stops are clipped at “now” for live figures and at a fixed cutoff for a snapshot. Allocation uses stop time, never claim-submission time.
 

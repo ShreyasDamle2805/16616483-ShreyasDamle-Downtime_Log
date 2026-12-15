@@ -2,21 +2,24 @@
 
 > Living record. Update the status summary at each milestone and add an ADR when a decision changes. The final entry must distinguish what runs from what was intended.
 
-_Last updated: 15 December 2026 — documentation baseline only._
+_Last updated: 15 December 2026 — backend milestone._
 
 ## Status summary
 
 ### What works
 
-- No runnable application yet. The agreed design baseline and supporting logs exist.
+- Backend running over HTTPS on `:8080`: SQLite schema, seed data, self-signed certificate script, startup script, feed ingestion, fixed-shift allocation, four-state claims, disputes, supervisor acceptance, split/merge, sign-off snapshots, append-only amendments and integrity checks.
+- PIN login with hashed PINs, HTTP-only sessions, roles, tablet-scoped offline sync with per-event operator IDs, idempotent retries and partial-batch rejection, plus live SSE refresh.
+- All 50 pytest tests pass across allocation, ingestion, claims and disputes, sign-off and amendments, offline sync, authentication and SSE; an actual `python run.py` process answered `/healthz` over HTTPS.
 
 ### What partly works
 
-- Nothing yet.
+- The product is backend-only at this milestone. The browser pages, PWA shell, service worker, IndexedDB outbox, live screen UI and README are not built yet.
+- Offline sync is fully available as an API, including stale-interval handling, but has no tablet UI to drive it yet.
 
 ### What I did not do
 
-- No application code has been written; the build order is ingest and allocation, tagging and disputes with reports, sign-off and amendments, PWA offline queue, live screen, then README.
+- No frontend or installable PWA yet; the next build stages are the PWA offline queue, live screen UI and README.
 - Deliberately excluded from the slice: local certificate authority, Docker, Node build pipeline, configurable timezones/shifts, plant switcher, taxonomy import or activation tooling, v4 content, offline structural edits, offline sign-off, second-person approval for amendments and production identity integration. See `ASSUMPTIONS.md`.
 
 ## ADR template
@@ -80,4 +83,13 @@ _Last updated: 15 December 2026 — documentation baseline only._
 | Plan approval | Introducing a “verified” tier and treating “tagged” as merely any captured claim. | The candidate fixed the vocabulary to four states and defined `% tagged` explicitly, preventing the UI and reports from counting accuracy inconsistently. | Four derived states and one coverage formula (ADR-004). |
 | Plan approval | A local CA, configurable plant timezone/shifts, taxonomy import tooling and broader tests. | The candidate reduced scope to what could be delivered reliably in the round. | Self-signed certificate, `plant_id` column only, seeded v3 data with unknown-code flags, minimal core tests (ADR-005 and `ASSUMPTIONS.md`). |
 
-No application code has been generated yet, so there are no runtime AI errors to report. Future entries must describe real defects or misleading suggestions and the test or observation that exposed them; they must not be invented for completeness.
+### Backend implementation
+
+| Stage | What the AI got wrong | How it was caught | Correction |
+|---|---|---|---|
+| Seed and metadata | Counted the open stop S-1006 in every shift from its start until now, producing about a hundred date/shift picker options. | The first seeded metadata smoke check printed the whole range instead of the sample dates. | Picker selection counts an open stop only in its starting shift and the current shift; reports still allocate every shift the open interval genuinely overlaps. Test asserts the picker stays small. |
+| Allocation test | Expected 11 November shift A to contain only S-1007's 20 minutes. The still-open S-1006 also runs from 06:00 into that shift. | `test_shift_allocation_examples` failed with 4800 seconds instead of 1200. | Kept the correct report logic and corrected the test to expect S-1006's 60-minute spillover as ongoing, making the edge case explicit. |
+| Test dependency | `requirements.txt` allowed FastAPI 0.109 while pytest used httpx 0.28; Starlette's TestClient in that combination raised `TypeError` before any test ran. | The first pytest run failed during client construction. | Raised the FastAPI minimum to 0.115 (with Starlette 0.40+), upgraded the local environment and reran the suite. |
+| Amendment arithmetic | Expected 15 tagged minutes out of 70 to show as 20.0% rather than 21.43%. | `test_post_signoff_resolution_needs_reason_and_creates_amendment_without_changing_baseline` failed on the percentage assertion. | Corrected the test expectation; the report's division was already right. |
+
+Future entries must describe real defects or misleading suggestions and the test or observation that exposed them; they must not be invented for completeness.

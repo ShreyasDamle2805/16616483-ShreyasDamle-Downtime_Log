@@ -21,3 +21,15 @@ An application-generated notice that Plan mode had ended preceded this operator 
 > 6. Build order: ingest and shift allocation with tests, tagging and disputes with reports, sign-off and amendments, PWA offline queue, live screen, README.
 >
 > Then create ONLY: .gitignore (ignore .env, node_modules, venv, .venv, __pycache__, *.db, certs/), DESIGN.md (1-2 pages), ASSUMPTIONS.md, DECISIONS.md (skeleton: What works / What partly works / What I did not do, ADR template, Where the AI was wrong and how I caught it), and PROMPTS.md. Log every previous prompt I sent, plus this one, verbatim in PROMPTS.md. Use UK English. No application code. Then stop and wait.
+
+## Prompt 3 — 15 December 2026
+
+> Proceed with the plan and tell me the next steps that you have to do as well
+
+## Prompt 4 — 15 December 2026
+
+> now push the changes in the repo
+
+## Prompt 5 — 15 December 2026
+
+> build the full backend first - db, seed and cert scripts, all domain logic, api routes, pin login, offline sync, and sse. add pytest tests for all the edge cases and run them.
