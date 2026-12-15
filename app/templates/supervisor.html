@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Supervisor workbench{% endblock %}
+{% block body_class %}desk-body{% endblock %}
+{% block content %}
+<header class="topbar">
+  <div class="topbar-brand">
+    <span class="brand-mark small" aria-hidden="true">M</span>
+    <div>
+      <strong>Downtime Log</strong>
+      <span class="topbar-sub">Supervisor workbench</span>
+    </div>
+  </div>
+  <nav class="topnav" aria-label="Main navigation">
+    <a href="/supervisor" class="active">Workbench</a>
+    <a href="/live">Live screen</a>
+  </nav>
+  <div class="topbar-actions">
+    <span id="wb-user" class="user-chip"></span>
+    <button id="logout-btn" class="btn btn-ghost btn-small" type="button">Sign out</button>
+  </div>
+</header>
+
+<main class="container desk-main">
+  <section class="page-head">
+    <div>
+      <p class="eyebrow">Unit-2 · review, correct, sign off</p>
+      <h1 id="wb-title">Shift workbench</h1>
+      <p class="muted" id="wb-subtitle">Loading…</p>
+    </div>
+    <div class="head-actions">
+      <button id="wb-refresh" class="btn btn-secondary" type="button">Refresh</button>
+    </div>
+  </section>
+
+  <section class="card control-bar" aria-label="Shift controls">
+    <label class="field field-inline">
+      <span>Business date</span>
+      <select id="wb-date"></select>
+    </label>
+    <label class="field field-inline">
+      <span>Shift</span>
+      <select id="wb-shift"></select>
+    </label>
+    <span id="wb-readonly" class="readonly-pill" hidden>Read-only manager view</span>
+  </section>
+
+  <section id="wb-signed-banner" class="banner" hidden></section>
+  <section id="wb-summary" class="summary-grid"></section>
+
+  <div class="two-col">
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Tagged only</p>
+          <h2>Biggest tagged drivers</h2>
+        </div>
+      </div>
+      <div id="wb-drivers"></div>
+    </section>
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">What is not counted</p>
+          <h2>Warnings</h2>
+        </div>
+      </div>
+      <div id="wb-warnings"></div>
+    </section>
+  </div>
+
+  <section id="wb-merge-section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Contiguous machine stops</p>
+        <h2>Merge candidates</h2>
+      </div>
+    </div>
+    <div id="wb-merge-list" class="merge-list"></div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Segments overlapping this shift</p>
+        <h2>Review queue</h2>
+      </div>
+      <span id="wb-count" class="muted"></span>
+    </div>
+    <div id="wb-segments" class="segment-list"></div>
+  </section>
+
+  <section id="wb-signoff-section" class="card signoff-card"></section>
+
+  <details class="card audit-card" id="audit-details">
+    <summary>
+      <span>
+        <span class="eyebrow">Tamper-evident history</span>
+        <strong>Audit log</strong>
+      </span>
+      <span id="audit-summary" class="muted small">Open to load</span>
+    </summary>
+    <div id="audit-list" class="audit-list"></div>
+  </details>
+</main>
+
+<div id="modal-root"></div>
+{% endblock %}
+{% block scripts %}<script src="/static/supervisor.js" defer></script>{% endblock %}

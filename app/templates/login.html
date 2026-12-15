@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block body_class %}login-body{% endblock %}
+{% block content %}
+<main class="login-page">
+  <section class="login-card">
+    <div class="login-brand">
+      <div class="brand-mark" aria-hidden="true">M</div>
+      <div>
+        <p class="eyebrow">Unit-2 CNC machine shop</p>
+        <h1>Downtime Log</h1>
+      </div>
+    </div>
+    <p class="muted">Sign in with your name and PIN. Operators also choose the shared tablet they are standing at.</p>
+
+    <form id="login-form" class="form-stack" novalidate>
+      <label class="field">
+        <span>Name</span>
+        <select id="login-user" name="user_id" required autocomplete="off"></select>
+      </label>
+      <label class="field">
+        <span>PIN</span>
+        <input id="login-pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" required placeholder="Enter PIN">
+      </label>
+      <label class="field" id="login-tablet-wrap" hidden>
+        <span>Shared tablet</span>
+        <select id="login-tablet" name="tablet_id"></select>
+        <small id="login-tablet-help" class="muted">Operators must choose the tablet in their cell.</small>
+      </label>
+      <p id="login-error" class="form-error" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary btn-block btn-large" id="login-submit">Sign in</button>
+    </form>
+
+    <div class="demo-box">
+      <h2>Demo credentials</h2>
+      <div class="demo-grid">
+        <span><b>Ravi</b> · 1111 · operator</span>
+        <span><b>Meena</b> · 2222 · operator</span>
+        <span><b>Karthik</b> · 3333 · operator</span>
+        <span><b>Anitha</b> · 4444 · supervisor</span>
+        <span><b>Suresh</b> · 5555 · manager</span>
+      </div>
+      <p class="muted small">Operators: pick <b>TAB-C1</b>…<b>TAB-C6</b>. Anitha uses the workbench; Suresh uses the live screen.</p>
+    </div>
+  </section>
+  <aside class="login-side">
+    <p class="eyebrow">Shift pattern · IST</p>
+    <h2>One honest record of every stop.</h2>
+    <ul class="feature-list">
+      <li><b>Tag fast.</b> Choose a stop, a reason and a sub-reason. Extra detail can follow.</li>
+      <li><b>See disagreement.</b> Conflicting claims become disputed; nothing is overwritten.</li>
+      <li><b>Sign off with warnings.</b> Unresolved time is recorded, never hidden.</li>
+      <li><b>Correct by amendment.</b> Signed totals stay fixed; later changes are appended and visible.</li>
+    </ul>
+    <div class="shift-chips">
+      <span><b>A</b> 06:00–14:00</span>
+      <span><b>B</b> 14:00–22:00</span>
+      <span><b>C</b> 22:00–06:00</span>
+    </div>
+  </aside>
+</main>
+{% endblock %}
+{% block scripts %}<script src="/static/login.js" defer></script>{% endblock %}

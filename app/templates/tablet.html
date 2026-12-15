@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Tablet capture{% endblock %}
+{% block head %}
+  <link rel="manifest" href="/manifest.webmanifest">
+{% endblock %}
+{% block body_class %}tablet-body{% endblock %}
+{% block content %}
+<header class="topbar">
+  <div class="topbar-brand">
+    <span class="brand-mark small" aria-hidden="true">M</span>
+    <div>
+      <strong>Downtime Log</strong>
+      <span class="topbar-sub">Operator tablet</span>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <span id="net-badge" class="conn-badge offline">Offline</span>
+    <span id="tablet-user" class="user-chip"></span>
+    <button id="logout-btn" class="btn btn-ghost btn-small" type="button">Sign out</button>
+  </div>
+</header>
+
+<main class="container tablet-main">
+  <section id="offline-banner" class="banner banner-warn" hidden>
+    <strong>Working offline.</strong>
+    Stops shown here are the last saved copies for this cell. Claims you tag are queued on this tablet and will sync when the server is reachable.
+  </section>
+
+  <section class="page-head">
+    <div>
+      <p class="eyebrow" id="tablet-eyebrow">Shared tablet</p>
+      <h1 id="tablet-title">Cell downtime</h1>
+      <p class="muted" id="tablet-subtitle">Loading saved state…</p>
+    </div>
+    <div class="head-actions">
+      <button id="install-btn" class="btn btn-secondary" type="button" hidden>Install app</button>
+      <button id="refresh-btn" class="btn btn-secondary" type="button">Refresh</button>
+    </div>
+  </section>
+
+  <section class="card control-bar" aria-label="Shift and operator controls">
+    <label class="field field-inline">
+      <span>Business date</span>
+      <select id="date-select"></select>
+    </label>
+    <label class="field field-inline">
+      <span>Shift</span>
+      <select id="shift-select"></select>
+    </label>
+    <label class="field field-inline">
+      <span>Capture as operator</span>
+      <select id="operator-select"></select>
+    </label>
+    <div class="control-sync">
+      <button id="sync-btn" class="btn btn-primary" type="button">Sync now</button>
+      <span id="pending-badge" class="pending-badge" hidden>0 queued</span>
+    </div>
+  </section>
+
+  <section id="signed-banner" class="banner banner-info" hidden></section>
+  <section id="summary" class="summary-grid" aria-label="Shift coverage for this cell"></section>
+
+  <section id="outbox-section" class="card outbox-card" hidden>
+    <div class="section-head">
+      <div>
+        <h2>Queued on this tablet</h2>
+        <p class="muted small">These claims are saved in IndexedDB only. Sync removes them after the server confirms them.</p>
+      </div>
+    </div>
+    <div id="outbox-list" class="outbox-list"></div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Downtime stops in this cell</p>
+        <h2>Tap a stop to tag it</h2>
+      </div>
+      <span id="stop-count" class="muted"></span>
+    </div>
+    <div id="stop-list" class="stop-list"></div>
+  </section>
+</main>
+
+<div id="modal-root"></div>
+{% endblock %}
+{% block scripts %}<script src="/static/tablet.js" defer></script>{% endblock %}

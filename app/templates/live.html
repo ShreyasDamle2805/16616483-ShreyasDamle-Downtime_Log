@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Live downtime screen{% endblock %}
+{% block body_class %}live-body{% endblock %}
+{% block content %}
+<header class="topbar live-topbar">
+  <div class="topbar-brand">
+    <span class="brand-mark small" aria-hidden="true">M</span>
+    <div>
+      <strong>Unit-2 Live Downtime</strong>
+      <span class="topbar-sub">Manager screen</span>
+    </div>
+  </div>
+  <nav class="topnav" aria-label="Main navigation">
+    <a href="/live" class="active">Live screen</a>
+    <a href="/supervisor" id="nav-workbench">Workbench</a>
+  </nav>
+  <div class="topbar-actions">
+    <span id="sse-status" class="conn-badge offline">Connecting…</span>
+    <span id="live-clock" class="live-clock"></span>
+    <span id="live-user" class="user-chip"></span>
+    <button id="logout-btn" class="btn btn-ghost btn-small" type="button">Sign out</button>
+  </div>
+</header>
+
+<main class="container live-main">
+  <section class="page-head live-head">
+    <div>
+      <p class="eyebrow">Daily shift picture · IST</p>
+      <h1 id="live-title">Live downtime</h1>
+      <p class="muted" id="live-subtitle">Loading…</p>
+    </div>
+    <div class="control-bar control-bar-card">
+      <label class="field field-inline">
+        <span>Business date</span>
+        <select id="live-date"></select>
+      </label>
+      <label class="field field-inline">
+        <span>Shift</span>
+        <select id="live-shift"></select>
+      </label>
+    </div>
+  </section>
+
+  <section id="live-signed-banner" class="banner" hidden></section>
+  <section id="live-summary" class="summary-grid live-summary"></section>
+
+  <section class="card coverage-card">
+    <div class="coverage-head">
+      <div>
+        <p class="eyebrow">Tagged downtime ÷ total downtime</p>
+        <h2>Tag coverage</h2>
+      </div>
+      <div class="coverage-number" id="live-coverage-number">—</div>
+    </div>
+    <div class="coverage-track" aria-hidden="true"><div id="live-coverage-bar" class="coverage-fill"></div></div>
+    <div id="live-state-bar" class="state-bar" aria-label="Downtime by attribution state"></div>
+    <div id="live-state-legend" class="state-legend"></div>
+  </section>
+
+  <div class="live-grid">
+    <section class="card drivers-card">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Tagged seconds only</p>
+          <h2>Top downtime drivers</h2>
+        </div>
+      </div>
+      <div id="live-drivers"></div>
+    </section>
+
+    <section class="card signed-card" id="live-signed-card">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Audit view</p>
+          <h2>Signed vs current</h2>
+        </div>
+      </div>
+      <div id="live-signed-content"></div>
+    </section>
+  </div>
+
+  <section class="card live-warnings-card">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Not counted as tagged</p>
+        <h2>Open warnings</h2>
+        <p class="muted small">Offline tablet work appears here only after it has synced.</p>
+      </div>
+      <span id="live-warning-count" class="muted"></span>
+    </div>
+    <div id="live-warnings"></div>
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}<script src="/static/live.js" defer></script>{% endblock %}
