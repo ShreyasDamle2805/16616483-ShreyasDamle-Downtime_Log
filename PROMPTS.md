@@ -37,3 +37,22 @@ An application-generated notice that Plan mode had ended preceded this operator 
 ## Prompt 6 — 15 December 2026
 
 > awesome, backend looks solid and 50 tests pass. now finish the rest in one go: build the lightweight html templates and vanilla js pwa for the tablet (login, fast 2-3 tap tagging, indexeddb outbox/sync controls, service worker, manifest), supervisor workbench (review queue, accept/tag, split/merge, sign-off, amendments, audit log), and manager live screen (sse live updates, coverage, top drivers, signed vs current). also write README.md with setup, test credentials, and offline test steps, update DECISIONS.md and PROMPTS.md with my prompts, verify the server starts cleanly on :8080, check git status to make sure .env and secrets are ignored, and commit and push.
+
+## Prompt 7 — 15 December 2026
+
+> PS D:\16616483-ShreyasDamle-Downtime_Log> cd 16616483-ShreyasDamle-Downtime_Log
+> PS D:\16616483-ShreyasDamle-Downtime_Log\16616483-ShreyasDamle-Downtime_Log> git add .
+> PS D:\16616483-ShreyasDamle-Downtime_Log\16616483-ShreyasDamle-Downtime_Log> git commit -m "Added SUBMISSION.md"    
+> [main 66223b4] Added SUBMISSION.md
+>  1 file changed, 1 insertion(+)
+>  create mode 100644 SUBMISSION.md
+> PS D:\16616483-ShreyasDamle-Downtime_Log\16616483-ShreyasDamle-Downtime_Log> git push
+> Enumerating objects: 4, done.
+> Counting objects: 100% (4/4), done.
+> Delta compression using up to 8 threads
+> Compressing objects: 100% (3/4), done.
+> Writing objects: 100% (3/3), 794 bytes | 794.00 KiB/s, done.
+> Total 3 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+> remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+> To https://github.com/ShreyasDamle2805/16616483-ShreyasDamle-Downtime_Log.git
+>    6d110bd..66223b4  main -> main. Please check the status and if anything not attached or pushed yet, do so.
