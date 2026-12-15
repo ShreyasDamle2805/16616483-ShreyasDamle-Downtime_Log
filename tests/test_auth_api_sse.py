@@ -120,10 +120,31 @@ def test_meta_and_tablet_defaults_do_not_explode_with_open_stop(client_factory, 
     assert all(i["cell_id"] == "C2" for i in data["report"]["items"])
 
 
-def test_healthz_root_and_auth_options(client_factory):
+def test_healthz_root_auth_options_and_pages(client_factory):
     client = client_factory()
     assert client.get("/healthz").json()["ok"] is True
-    assert client.get("/").json()["status"] == "backend ready"
+    home = client.get("/", follow_redirects=False)
+    assert home.status_code == 307 and home.headers["location"] == "/login"
+    login_page = client.get("/login")
+    assert login_page.status_code == 200 and 'id="login-form"' in login_page.text
+    for path, marker in (
+        ("/tablet", 'id="stop-list"'),
+        ("/supervisor", 'id="wb-segments"'),
+        ("/live", 'id="live-drivers"'),
+    ):
+        page = client.get(path)
+        assert page.status_code == 200 and marker in page.text
+    sw = client.get("/sw.js")
+    assert sw.status_code == 200
+    assert sw.headers["service-worker-allowed"] == "/"
+    assert "no-cache" in sw.headers["cache-control"]
+    manifest = client.get("/manifest.webmanifest")
+    assert manifest.status_code == 200
+    assert "manifest+json" in manifest.headers["content-type"]
+    assert manifest.json()["start_url"] == "/tablet"
+    for asset in ("/static/style.css", "/static/common.js", "/static/tablet.js", "/static/supervisor.js", "/static/live.js", "/static/login.js", "/static/icons/icon-192.png", "/static/icons/icon-512.png"):
+        assert client.get(asset).status_code == 200
+
     options = client.get("/api/auth/options").json()
     assert {u["id"] for u in options["users"]} == {"ravi", "meena", "karthik", "anitha", "suresh"}
     assert all("pin" not in u for u in options["users"])
